@@ -1,0 +1,149 @@
+type UserId = nat;
+type User = 
+ record {
+   avatarUrl: text;
+   createdAt: Timestamp;
+   email: text;
+   firstName: text;
+   gender: Gender;
+   id: UserId;
+   isActive: bool;
+ };
+type UpdateProfileRequest = 
+ record {
+   avatarUrl: opt text;
+   email: opt text;
+   firstName: opt text;
+   gender: opt Gender;
+ };
+type Timestamp = int;
+type StrangerProfile = 
+ record {
+   avatarUrl: text;
+   gender: Gender;
+   id: UserId;
+   name: text;
+   tag: text;
+ };
+type SessionToken = text;
+type SendMessageRequest = 
+ record {
+   receiverId: UserId;
+   senderId: UserId;
+   "text": text;
+ };
+type RideSearchResponse = 
+ record {
+   ride: RideSearch;
+   strangers: vec StrangerProfile;
+ };
+type RideSearchRequest = 
+ record {
+   destination: text;
+   startLoc: text;
+   userId: UserId;
+ };
+type RideSearch = 
+ record {
+   createdAt: Timestamp;
+   destination: text;
+   distanceKm: float64;
+   estimatedCost: float64;
+   id: RideId;
+   startLoc: text;
+   userId: UserId;
+ };
+type RideId = nat;
+type Result_5 = 
+ variant {
+   err: text;
+   ok: Match;
+ };
+type Result_4 = 
+ variant {
+   err: text;
+   ok: bool;
+ };
+type Result_3 = 
+ variant {
+   err: text;
+   ok: LoginResponse;
+ };
+type Result_2 = 
+ variant {
+   err: text;
+   ok: RideSearchResponse;
+ };
+type Result_1 = 
+ variant {
+   err: text;
+   ok: Message;
+ };
+type Result = 
+ variant {
+   err: text;
+   ok: User;
+ };
+type RegisterRequest = 
+ record {
+   avatarUrl: text;
+   email: text;
+   firstName: text;
+   gender: Gender;
+   passwordHash: text;
+ };
+type MessageId = nat;
+type Message = 
+ record {
+   createdAt: Timestamp;
+   id: MessageId;
+   receiverId: UserId;
+   senderId: UserId;
+   "text": text;
+ };
+type MatchId = nat;
+type Match = 
+ record {
+   createdAt: Timestamp;
+   id: MatchId;
+   rideId: RideId;
+   userId1: UserId;
+   userId2: UserId;
+ };
+type LoginResponse = 
+ record {
+   token: text;
+   user: User;
+ };
+type LoginRequest = 
+ record {
+   email: text;
+   passwordHash: text;
+ };
+type Gender = 
+ variant {
+   female;
+   male;
+   other;
+ };
+type BotQueryResponse = record {answer: text;};
+service : {
+  addBotEntry: (keyword: text, answer: text) -> ();
+  connectStranger: (token: SessionToken, strangerId: UserId, rideId:
+   RideId) -> (Result_5);
+  deactivateAccount: (token: SessionToken) -> (Result_4);
+  deleteAccount: (token: SessionToken, passwordHash: text) -> (Result_4);
+  getConversation: (token: SessionToken, otherUserId: UserId) ->
+   (vec Message) query;
+  getRide: (id: RideId) -> (opt RideSearch) query;
+  getUserByEmail: (email: text) -> (opt User) query;
+  getUserById: (id: UserId) -> (opt User) query;
+  listMatches: (token: SessionToken) -> (vec Match) query;
+  login: (req: LoginRequest) -> (Result_3);
+  logout: (token: SessionToken) -> ();
+  queryBot: (input: text) -> (BotQueryResponse) query;
+  register: (req: RegisterRequest) -> (Result);
+  searchRide: (token: SessionToken, req: RideSearchRequest) -> (Result_2);
+  sendMessage: (token: SessionToken, req: SendMessageRequest) -> (Result_1);
+  updateProfile: (token: SessionToken, req: UpdateProfileRequest) -> (Result);
+}

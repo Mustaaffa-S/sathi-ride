@@ -1,0 +1,269 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: "Bricolage Grotesque";
+    --font-body: "General Sans";
+    --font-mono: "Geist Mono";
+    --radius: 0.875rem;
+
+    --background: 0.97 0.006 295;
+    --foreground: 0.13 0.022 280;
+    --card: 0.995 0.003 295;
+    --card-foreground: 0.13 0.022 280;
+    --popover: 1.0 0.002 295;
+    --popover-foreground: 0.13 0.022 280;
+
+    /* Primary: vivid violet/purple */
+    --primary: 0.52 0.22 280;
+    --primary-foreground: 0.98 0.003 295;
+
+    /* Secondary: sky blue */
+    --secondary: 0.58 0.18 220;
+    --secondary-foreground: 0.98 0.003 220;
+
+    --muted: 0.93 0.008 290;
+    --muted-foreground: 0.48 0.018 285;
+
+    /* Accent: warm coral/pink */
+    --accent: 0.62 0.22 15;
+    --accent-foreground: 0.98 0.003 15;
+
+    --destructive: 0.55 0.22 27;
+    --destructive-foreground: 0.98 0 0;
+
+    --border: 0.88 0.01 290;
+    --input: 0.91 0.008 290;
+    --ring: 0.52 0.22 280;
+
+    /* Icon-specific colour palette */
+    --icon-blue: 0.56 0.22 230;
+    --icon-green: 0.58 0.2 145;
+    --icon-purple: 0.52 0.22 280;
+    --icon-orange: 0.68 0.2 45;
+    --icon-pink: 0.62 0.22 345;
+    --icon-yellow: 0.78 0.18 85;
+    --icon-teal: 0.6 0.18 185;
+    --icon-rose: 0.6 0.24 15;
+
+    --chart-1: 0.52 0.22 280;
+    --chart-2: 0.62 0.22 15;
+    --chart-3: 0.58 0.18 220;
+    --chart-4: 0.68 0.2 45;
+    --chart-5: 0.6 0.18 185;
+
+    --sidebar: 0.995 0.003 295;
+    --sidebar-foreground: 0.13 0.022 280;
+    --sidebar-primary: 0.52 0.22 280;
+    --sidebar-primary-foreground: 0.98 0.003 295;
+    --sidebar-accent: 0.62 0.22 15;
+    --sidebar-accent-foreground: 0.98 0.003 15;
+    --sidebar-border: 0.88 0.01 290;
+    --sidebar-ring: 0.52 0.22 280;
+  }
+
+  .dark {
+    --background: 0.1 0.022 280;
+    --foreground: 0.93 0.01 290;
+    --card: 0.14 0.024 280;
+    --card-foreground: 0.93 0.01 290;
+    --popover: 0.17 0.024 280;
+    --popover-foreground: 0.93 0.01 290;
+
+    --primary: 0.7 0.22 280;
+    --primary-foreground: 0.1 0.022 280;
+
+    --secondary: 0.68 0.2 220;
+    --secondary-foreground: 0.1 0.02 220;
+
+    --muted: 0.19 0.026 280;
+    --muted-foreground: 0.58 0.018 285;
+
+    --accent: 0.72 0.22 15;
+    --accent-foreground: 0.1 0.022 15;
+
+    --destructive: 0.62 0.24 27;
+    --destructive-foreground: 0.98 0 0;
+
+    --border: 0.22 0.024 280;
+    --input: 0.2 0.022 280;
+    --ring: 0.7 0.22 280;
+
+    /* Icon-specific colour palette (dark) */
+    --icon-blue: 0.68 0.22 230;
+    --icon-green: 0.68 0.2 145;
+    --icon-purple: 0.7 0.22 280;
+    --icon-orange: 0.76 0.2 45;
+    --icon-pink: 0.72 0.22 345;
+    --icon-yellow: 0.84 0.18 85;
+    --icon-teal: 0.7 0.18 185;
+    --icon-rose: 0.7 0.24 15;
+
+    --chart-1: 0.7 0.22 280;
+    --chart-2: 0.72 0.22 15;
+    --chart-3: 0.68 0.2 220;
+    --chart-4: 0.76 0.2 45;
+    --chart-5: 0.7 0.18 185;
+
+    --sidebar: 0.14 0.024 280;
+    --sidebar-foreground: 0.93 0.01 290;
+    --sidebar-primary: 0.7 0.22 280;
+    --sidebar-primary-foreground: 0.1 0.022 280;
+    --sidebar-accent: 0.72 0.22 15;
+    --sidebar-accent-foreground: 0.1 0.022 15;
+    --sidebar-border: 0.22 0.024 280;
+    --sidebar-ring: 0.7 0.22 280;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+}
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "General Sans";
+  src: url("/assets/fonts/GeneralSans.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/assets/fonts/GeistMono.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@layer utilities {
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .transition-fast {
+    transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .transition-bounce {
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  /* Primary gradient: vivid violet → coral */
+  .gradient-accent {
+    background: linear-gradient(
+      135deg,
+      oklch(var(--primary)) 0%,
+      oklch(var(--accent)) 100%
+    );
+  }
+
+  /* Bot gradient: pink → purple */
+  .gradient-bot {
+    background: linear-gradient(
+      135deg,
+      oklch(var(--icon-pink)) 0%,
+      oklch(var(--icon-purple)) 100%
+    );
+  }
+
+  /* Blue icon bg */
+  .icon-bg-blue {
+    background-color: oklch(var(--icon-blue) / 0.15);
+    color: oklch(var(--icon-blue));
+  }
+
+  /* Green icon bg */
+  .icon-bg-green {
+    background-color: oklch(var(--icon-green) / 0.15);
+    color: oklch(var(--icon-green));
+  }
+
+  /* Purple icon bg */
+  .icon-bg-purple {
+    background-color: oklch(var(--icon-purple) / 0.15);
+    color: oklch(var(--icon-purple));
+  }
+
+  /* Orange icon bg */
+  .icon-bg-orange {
+    background-color: oklch(var(--icon-orange) / 0.15);
+    color: oklch(var(--icon-orange));
+  }
+
+  /* Pink icon bg */
+  .icon-bg-pink {
+    background-color: oklch(var(--icon-pink) / 0.15);
+    color: oklch(var(--icon-pink));
+  }
+
+  /* Yellow icon bg */
+  .icon-bg-yellow {
+    background-color: oklch(var(--icon-yellow) / 0.15);
+    color: oklch(var(--icon-yellow));
+  }
+
+  /* Teal icon bg */
+  .icon-bg-teal {
+    background-color: oklch(var(--icon-teal) / 0.15);
+    color: oklch(var(--icon-teal));
+  }
+
+  /* Rose icon bg */
+  .icon-bg-rose {
+    background-color: oklch(var(--icon-rose) / 0.15);
+    color: oklch(var(--icon-rose));
+  }
+
+  /* Solid icon colours */
+  .text-icon-blue {
+    color: oklch(var(--icon-blue));
+  }
+  .text-icon-green {
+    color: oklch(var(--icon-green));
+  }
+  .text-icon-purple {
+    color: oklch(var(--icon-purple));
+  }
+  .text-icon-orange {
+    color: oklch(var(--icon-orange));
+  }
+  .text-icon-pink {
+    color: oklch(var(--icon-pink));
+  }
+  .text-icon-yellow {
+    color: oklch(var(--icon-yellow));
+  }
+  .text-icon-teal {
+    color: oklch(var(--icon-teal));
+  }
+  .text-icon-rose {
+    color: oklch(var(--icon-rose));
+  }
+
+  .gradient-subtle {
+    background: linear-gradient(
+      135deg,
+      oklch(var(--primary) / 0.1) 0%,
+      oklch(var(--secondary) / 0.1) 100%
+    );
+  }
+
+  .shadow-elevated {
+    box-shadow: 0 8px 24px -4px rgba(0, 0, 0, 0.15);
+  }
+
+  .shadow-subtle {
+    box-shadow: 0 2px 8px -1px rgba(0, 0, 0, 0.08);
+  }
+}

@@ -1,0 +1,94 @@
+// Version: 1.0.0
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type Gender__797800830 = Gender__94681853;
+type Gender__94681853 = {#female; #male; #other};
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type MatchId__418711876 = Nat;
+type Match__360067105 =
+  {
+    createdAt : Timestamp__149749185;
+    id : MatchId__418711876;
+    rideId : RideId__901607656;
+    userId1 : UserId__663499839;
+    userId2 : UserId__663499839
+  };
+type MessageId__810287564 = Nat;
+type Message__454780518 =
+  {
+    createdAt : Timestamp__753029554;
+    id : MessageId__810287564;
+    receiverId : UserId__1023572875;
+    senderId : UserId__1023572875;
+    text : Text
+  };
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type RideId__901607656 = Nat;
+type RideSearch__727664537 =
+  {
+    createdAt : Timestamp__149749185;
+    destination : Text;
+    distanceKm : Float;
+    estimatedCost : Float;
+    id : RideId__901607656;
+    startLoc : Text;
+    userId : UserId__663499839
+  };
+type Timestamp__136757503 = Timestamp__301639476;
+type Timestamp__149749185 = Timestamp__301639476;
+type Timestamp__301639476 = Int;
+type Timestamp__753029554 = Timestamp__301639476;
+type UserId__1023572875 = UserId__158757552;
+type UserId__158757552 = Nat;
+type UserId__315772724 = UserId__158757552;
+type UserId__663499839 = UserId__158757552;
+type UserInternal__973825871 =
+  {
+    var avatarUrl : Text;
+    createdAt : Timestamp__136757503;
+    var email : Text;
+    var firstName : Text;
+    var gender : Gender__797800830;
+    id : UserId__315772724;
+    var isActive : Bool;
+    var passwordHash : Text
+  };
+actor {
+  stable botEntries :
+    {var root : Node__46230540<Text, Text>; var size : Nat__490723111};
+  stable matches :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Match__360067105]];
+      var elementIndex : Nat__490723111
+    };
+  stable messages :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Message__454780518]];
+      var elementIndex : Nat__490723111
+    };
+  stable nextMatchId : [var Nat];
+  stable nextMsgId : [var Nat];
+  stable nextRideId : [var Nat];
+  stable nextUserId : [var Nat];
+  stable rides :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?RideSearch__727664537]];
+      var elementIndex : Nat__490723111
+    };
+  stable sessions :
+    {var root : Node__46230540<Text, Nat>; var size : Nat__490723111};
+  stable users :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?UserInternal__973825871]];
+      var elementIndex : Nat__490723111
+    }
+};

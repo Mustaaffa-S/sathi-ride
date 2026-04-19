@@ -1,0 +1,25 @@
+{
+  "overview": "Sathi Ride is a ride-sharing and social discovery platform that connects strangers traveling similar routes. Users can find rides, match with nearby travelers, chat in real-time, and build new connections — all in one polished, startup-ready experience.",
+  "features": [
+    "Welcome screen with animated background and onboarding flow",
+    "Registration and login with session persistence",
+    "Gender-based avatars and profile management",
+    "Dark mode toggle with persistence",
+    "Ride search with distance and cost estimation",
+    "Strangers on Your Way — 6-8 nearby rider profiles per search",
+    "Connect and chat with matched strangers",
+    "Sathi Bot chatbot with minimizable interface",
+    "Smooth animations and fluid transitions throughout",
+    "Help/Support section with contact details"
+  ],
+  "category": "social",
+  "tags": [
+    "ride-sharing",
+    "social",
+    "chat",
+    "matching",
+    "travel",
+    "community"
+  ],
+  "last_updated": "2026-04-19T06:22:55.042Z"
+}
